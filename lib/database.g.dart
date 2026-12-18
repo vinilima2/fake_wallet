@@ -679,16 +679,282 @@ class ExpenseCompanion extends UpdateCompanion<ExpenseData> {
   }
 }
 
+class $InvestmentTable extends Investment
+    with TableInfo<$InvestmentTable, InvestmentData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $InvestmentTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _btcAmountMeta =
+      const VerificationMeta('btcAmount');
+  @override
+  late final GeneratedColumn<double> btcAmount = GeneratedColumn<double>(
+      'btc_amount', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _usdAmountMeta =
+      const VerificationMeta('usdAmount');
+  @override
+  late final GeneratedColumn<double> usdAmount = GeneratedColumn<double>(
+      'usd_amount', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _otherInvestmentsMeta =
+      const VerificationMeta('otherInvestments');
+  @override
+  late final GeneratedColumn<double> otherInvestments = GeneratedColumn<double>(
+      'other_investments', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, btcAmount, usdAmount, otherInvestments];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'investment';
+  @override
+  VerificationContext validateIntegrity(Insertable<InvestmentData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('btc_amount')) {
+      context.handle(_btcAmountMeta,
+          btcAmount.isAcceptableOrUnknown(data['btc_amount']!, _btcAmountMeta));
+    }
+    if (data.containsKey('usd_amount')) {
+      context.handle(_usdAmountMeta,
+          usdAmount.isAcceptableOrUnknown(data['usd_amount']!, _usdAmountMeta));
+    }
+    if (data.containsKey('other_investments')) {
+      context.handle(
+          _otherInvestmentsMeta,
+          otherInvestments.isAcceptableOrUnknown(
+              data['other_investments']!, _otherInvestmentsMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  InvestmentData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return InvestmentData(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      btcAmount: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}btc_amount'])!,
+      usdAmount: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}usd_amount'])!,
+      otherInvestments: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}other_investments'])!,
+    );
+  }
+
+  @override
+  $InvestmentTable createAlias(String alias) {
+    return $InvestmentTable(attachedDatabase, alias);
+  }
+}
+
+class InvestmentData extends DataClass implements Insertable<InvestmentData> {
+  final int id;
+  final double btcAmount;
+  final double usdAmount;
+  final double otherInvestments;
+  const InvestmentData(
+      {required this.id,
+      required this.btcAmount,
+      required this.usdAmount,
+      required this.otherInvestments});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['btc_amount'] = Variable<double>(btcAmount);
+    map['usd_amount'] = Variable<double>(usdAmount);
+    map['other_investments'] = Variable<double>(otherInvestments);
+    return map;
+  }
+
+  InvestmentCompanion toCompanion(bool nullToAbsent) {
+    return InvestmentCompanion(
+      id: Value(id),
+      btcAmount: Value(btcAmount),
+      usdAmount: Value(usdAmount),
+      otherInvestments: Value(otherInvestments),
+    );
+  }
+
+  factory InvestmentData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return InvestmentData(
+      id: serializer.fromJson<int>(json['id']),
+      btcAmount: serializer.fromJson<double>(json['btcAmount']),
+      usdAmount: serializer.fromJson<double>(json['usdAmount']),
+      otherInvestments: serializer.fromJson<double>(json['otherInvestments']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'btcAmount': serializer.toJson<double>(btcAmount),
+      'usdAmount': serializer.toJson<double>(usdAmount),
+      'otherInvestments': serializer.toJson<double>(otherInvestments),
+    };
+  }
+
+  InvestmentData copyWith(
+          {int? id,
+          double? btcAmount,
+          double? usdAmount,
+          double? otherInvestments}) =>
+      InvestmentData(
+        id: id ?? this.id,
+        btcAmount: btcAmount ?? this.btcAmount,
+        usdAmount: usdAmount ?? this.usdAmount,
+        otherInvestments: otherInvestments ?? this.otherInvestments,
+      );
+  InvestmentData copyWithCompanion(InvestmentCompanion data) {
+    return InvestmentData(
+      id: data.id.present ? data.id.value : this.id,
+      btcAmount: data.btcAmount.present ? data.btcAmount.value : this.btcAmount,
+      usdAmount: data.usdAmount.present ? data.usdAmount.value : this.usdAmount,
+      otherInvestments: data.otherInvestments.present
+          ? data.otherInvestments.value
+          : this.otherInvestments,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InvestmentData(')
+          ..write('id: $id, ')
+          ..write('btcAmount: $btcAmount, ')
+          ..write('usdAmount: $usdAmount, ')
+          ..write('otherInvestments: $otherInvestments')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, btcAmount, usdAmount, otherInvestments);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is InvestmentData &&
+          other.id == this.id &&
+          other.btcAmount == this.btcAmount &&
+          other.usdAmount == this.usdAmount &&
+          other.otherInvestments == this.otherInvestments);
+}
+
+class InvestmentCompanion extends UpdateCompanion<InvestmentData> {
+  final Value<int> id;
+  final Value<double> btcAmount;
+  final Value<double> usdAmount;
+  final Value<double> otherInvestments;
+  const InvestmentCompanion({
+    this.id = const Value.absent(),
+    this.btcAmount = const Value.absent(),
+    this.usdAmount = const Value.absent(),
+    this.otherInvestments = const Value.absent(),
+  });
+  InvestmentCompanion.insert({
+    this.id = const Value.absent(),
+    this.btcAmount = const Value.absent(),
+    this.usdAmount = const Value.absent(),
+    this.otherInvestments = const Value.absent(),
+  });
+  static Insertable<InvestmentData> custom({
+    Expression<int>? id,
+    Expression<double>? btcAmount,
+    Expression<double>? usdAmount,
+    Expression<double>? otherInvestments,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (btcAmount != null) 'btc_amount': btcAmount,
+      if (usdAmount != null) 'usd_amount': usdAmount,
+      if (otherInvestments != null) 'other_investments': otherInvestments,
+    });
+  }
+
+  InvestmentCompanion copyWith(
+      {Value<int>? id,
+      Value<double>? btcAmount,
+      Value<double>? usdAmount,
+      Value<double>? otherInvestments}) {
+    return InvestmentCompanion(
+      id: id ?? this.id,
+      btcAmount: btcAmount ?? this.btcAmount,
+      usdAmount: usdAmount ?? this.usdAmount,
+      otherInvestments: otherInvestments ?? this.otherInvestments,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (btcAmount.present) {
+      map['btc_amount'] = Variable<double>(btcAmount.value);
+    }
+    if (usdAmount.present) {
+      map['usd_amount'] = Variable<double>(usdAmount.value);
+    }
+    if (otherInvestments.present) {
+      map['other_investments'] = Variable<double>(otherInvestments.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InvestmentCompanion(')
+          ..write('id: $id, ')
+          ..write('btcAmount: $btcAmount, ')
+          ..write('usdAmount: $usdAmount, ')
+          ..write('otherInvestments: $otherInvestments')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $CategoryTable category = $CategoryTable(this);
   late final $ExpenseTable expense = $ExpenseTable(this);
+  late final $InvestmentTable investment = $InvestmentTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [category, expense];
+  List<DatabaseSchemaEntity> get allSchemaEntities =>
+      [category, expense, investment];
 }
 
 typedef $$CategoryTableCreateCompanionBuilder = CategoryCompanion Function({
@@ -1120,6 +1386,134 @@ typedef $$ExpenseTableProcessedTableManager = ProcessedTableManager<
     (ExpenseData, $$ExpenseTableReferences),
     ExpenseData,
     PrefetchHooks Function({bool category})>;
+typedef $$InvestmentTableCreateCompanionBuilder = InvestmentCompanion Function({
+  Value<int> id,
+  Value<double> btcAmount,
+  Value<double> usdAmount,
+  Value<double> otherInvestments,
+});
+typedef $$InvestmentTableUpdateCompanionBuilder = InvestmentCompanion Function({
+  Value<int> id,
+  Value<double> btcAmount,
+  Value<double> usdAmount,
+  Value<double> otherInvestments,
+});
+
+class $$InvestmentTableFilterComposer
+    extends FilterComposer<_$AppDatabase, $InvestmentTable> {
+  $$InvestmentTableFilterComposer(super.$state);
+  ColumnFilters<int> get id => $state.composableBuilder(
+      column: $state.table.id,
+      builder: (column, joinBuilders) =>
+          ColumnFilters(column, joinBuilders: joinBuilders));
+
+  ColumnFilters<double> get btcAmount => $state.composableBuilder(
+      column: $state.table.btcAmount,
+      builder: (column, joinBuilders) =>
+          ColumnFilters(column, joinBuilders: joinBuilders));
+
+  ColumnFilters<double> get usdAmount => $state.composableBuilder(
+      column: $state.table.usdAmount,
+      builder: (column, joinBuilders) =>
+          ColumnFilters(column, joinBuilders: joinBuilders));
+
+  ColumnFilters<double> get otherInvestments => $state.composableBuilder(
+      column: $state.table.otherInvestments,
+      builder: (column, joinBuilders) =>
+          ColumnFilters(column, joinBuilders: joinBuilders));
+}
+
+class $$InvestmentTableOrderingComposer
+    extends OrderingComposer<_$AppDatabase, $InvestmentTable> {
+  $$InvestmentTableOrderingComposer(super.$state);
+  ColumnOrderings<int> get id => $state.composableBuilder(
+      column: $state.table.id,
+      builder: (column, joinBuilders) =>
+          ColumnOrderings(column, joinBuilders: joinBuilders));
+
+  ColumnOrderings<double> get btcAmount => $state.composableBuilder(
+      column: $state.table.btcAmount,
+      builder: (column, joinBuilders) =>
+          ColumnOrderings(column, joinBuilders: joinBuilders));
+
+  ColumnOrderings<double> get usdAmount => $state.composableBuilder(
+      column: $state.table.usdAmount,
+      builder: (column, joinBuilders) =>
+          ColumnOrderings(column, joinBuilders: joinBuilders));
+
+  ColumnOrderings<double> get otherInvestments => $state.composableBuilder(
+      column: $state.table.otherInvestments,
+      builder: (column, joinBuilders) =>
+          ColumnOrderings(column, joinBuilders: joinBuilders));
+}
+
+class $$InvestmentTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $InvestmentTable,
+    InvestmentData,
+    $$InvestmentTableFilterComposer,
+    $$InvestmentTableOrderingComposer,
+    $$InvestmentTableCreateCompanionBuilder,
+    $$InvestmentTableUpdateCompanionBuilder,
+    (
+      InvestmentData,
+      BaseReferences<_$AppDatabase, $InvestmentTable, InvestmentData>
+    ),
+    InvestmentData,
+    PrefetchHooks Function()> {
+  $$InvestmentTableTableManager(_$AppDatabase db, $InvestmentTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          filteringComposer:
+              $$InvestmentTableFilterComposer(ComposerState(db, table)),
+          orderingComposer:
+              $$InvestmentTableOrderingComposer(ComposerState(db, table)),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<double> btcAmount = const Value.absent(),
+            Value<double> usdAmount = const Value.absent(),
+            Value<double> otherInvestments = const Value.absent(),
+          }) =>
+              InvestmentCompanion(
+            id: id,
+            btcAmount: btcAmount,
+            usdAmount: usdAmount,
+            otherInvestments: otherInvestments,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<double> btcAmount = const Value.absent(),
+            Value<double> usdAmount = const Value.absent(),
+            Value<double> otherInvestments = const Value.absent(),
+          }) =>
+              InvestmentCompanion.insert(
+            id: id,
+            btcAmount: btcAmount,
+            usdAmount: usdAmount,
+            otherInvestments: otherInvestments,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$InvestmentTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $InvestmentTable,
+    InvestmentData,
+    $$InvestmentTableFilterComposer,
+    $$InvestmentTableOrderingComposer,
+    $$InvestmentTableCreateCompanionBuilder,
+    $$InvestmentTableUpdateCompanionBuilder,
+    (
+      InvestmentData,
+      BaseReferences<_$AppDatabase, $InvestmentTable, InvestmentData>
+    ),
+    InvestmentData,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1128,4 +1522,6 @@ class $AppDatabaseManager {
       $$CategoryTableTableManager(_db, _db.category);
   $$ExpenseTableTableManager get expense =>
       $$ExpenseTableTableManager(_db, _db.expense);
+  $$InvestmentTableTableManager get investment =>
+      $$InvestmentTableTableManager(_db, _db.investment);
 }

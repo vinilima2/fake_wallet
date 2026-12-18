@@ -14,7 +14,8 @@
    "title":"Título",
    "value":"Valor",
    "expenseDate":"Data da Despesa",
-   "expense": "Despesas",
+  "expense": "Despesas",
+  "investments": "Investimentos",
 
   "theater": "Teatro",
   "carRepair": "Reparo de Carro",
@@ -35,5 +36,18 @@
   "successSave":"Despesa salva com sucesso",
   "successDelete":"Despesa deletada com sucesso",
   "validateMessage":"Este campo precisa ser preenchido",
-  "emptyExpensesMessage":"Nada de novo por aqui"
+  "emptyExpensesMessage":"Nada de novo por aqui",
+  "bitcoin": "Bitcoin (BTC)",
+  "dollar": "Dólar (USD)",
+  "otherInvestments": "Investimentos (BRL)",
+  "rate": "Cotação",
+  "amount": "Quantidade",
+  "totalInvestments": "Total em Investimentos",
+  "edit": "Editar",
+  "cancel": "Cancelar",
+  "refresh": "Atualizar",
+  "quoteError": "Não foi possível buscar cotações",
+  "invalidNumber": "Informe um número válido",
+  "showValues": "Mostrar valores",
+  "hideValues": "Ocultar valores"
 }

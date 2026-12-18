@@ -14,7 +14,8 @@
    "title":"Título",
    "value":"Valor",
    "expenseDate":"Fecha de Gasto",
-   "expense": "Gastos",
+  "expense": "Gastos",
+  "investments": "Inversiones",
 
   "theater": "Teatro",
   "carRepair": "Reparación de Automóviles",
@@ -35,5 +36,18 @@
   "successSave":"Gasto guardado exitosamente",
   "successDelete":"Gasto eliminado exitosamente",
   "validateMessage":"Este campo debe ser completado",
-  "emptyExpensesMessage":"Nada nuevo aquí"
+  "emptyExpensesMessage":"Nada nuevo aquí",
+  "bitcoin": "Bitcoin (BTC)",
+  "dollar": "Dólar (USD)",
+  "otherInvestments": "Inversiones (BRL)",
+  "rate": "Cotización",
+  "amount": "Cantidad",
+  "totalInvestments": "Total en Inversiones",
+  "edit": "Editar",
+  "cancel": "Cancelar",
+  "refresh": "Actualizar",
+  "quoteError": "No se pudieron obtener cotizaciones",
+  "invalidNumber": "Ingrese un número válido",
+  "showValues": "Mostrar valores",
+  "hideValues": "Ocultar valores"
 }

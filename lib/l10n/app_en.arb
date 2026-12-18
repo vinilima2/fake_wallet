@@ -14,7 +14,8 @@
    "title":"Title",
    "value":"Value",
    "expenseDate":"Expense Date",
-   "expense": "Expenses",
+  "expense": "Expenses",
+  "investments": "Investments",
 
   "theater": "Theater",
   "carRepair": "Car Repair",
@@ -35,5 +36,18 @@
   "successSave":"Expense saved successfully",
   "successDelete":"Successfully deleted expense",
   "validateMessage":"This field needs to be filled in",
-  "emptyExpensesMessage":"Nothing new here"
+  "emptyExpensesMessage":"Nothing new here",
+  "bitcoin": "Bitcoin (BTC)",
+  "dollar": "Dollar (USD)",
+  "otherInvestments": "Investments (BRL)",
+  "rate": "Rate",
+  "amount": "Amount",
+  "totalInvestments": "Total Investments",
+  "edit": "Edit",
+  "cancel": "Cancel",
+  "refresh": "Refresh",
+  "quoteError": "Could not fetch quotes",
+  "invalidNumber": "Enter a valid number",
+  "showValues": "Show values",
+  "hideValues": "Hide values"
 }

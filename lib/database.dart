@@ -21,12 +21,31 @@ class Category extends Table {
   IntColumn get color => integer()();
 }
 
-@DriftDatabase(tables: [Expense, Category])
+class Investment extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  RealColumn get btcAmount => real().withDefault(const Constant(0.0))();
+  RealColumn get usdAmount => real().withDefault(const Constant(0.0))();
+  RealColumn get otherInvestments => real().withDefault(const Constant(0.0))();
+}
+
+@DriftDatabase(tables: [Expense, Category, Investment])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (Migrator m) async {
+          await m.createAll();
+        },
+        onUpgrade: (Migrator m, int from, int to) async {
+          if (from < 2) {
+            await m.createTable(investment);
+          }
+        },
+      );
 
   static QueryExecutor _openConnection() {
     return driftDatabase(name: 'fake_wallet_db');
