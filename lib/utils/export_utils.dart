@@ -4,7 +4,7 @@ import 'package:excel/excel.dart';
 import 'package:fake_wallet/database.dart';
 import 'package:fake_wallet/utils/date_utils.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';

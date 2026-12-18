@@ -3,7 +3,7 @@ import 'package:fake_wallet/screens/home.dart';
 import 'package:fake_wallet/utils/theme_utils.dart';
 import 'package:fake_wallet/widgets/db.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 void main() {

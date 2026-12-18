@@ -5,7 +5,7 @@ import 'package:fake_wallet/models/expense_model.dart';
 import 'package:fake_wallet/utils/database_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 
 class ExpenseForm extends StatefulWidget {
   final Function(ExpenseModel) onSave;
